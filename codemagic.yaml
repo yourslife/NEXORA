@@ -1,18 +1,33 @@
 
 workflows:
   nexora-android:
-    name: NEXORA Android Build
+    name: NEXORA Android
     max_build_duration: 60
+    instance_type: linux_x2
     environment:
       flutter: stable
-
     scripts:
-      - name: Generate Android platform files
-        script: flutter create --platforms=android --org com.nexora .
-      - name: Get dependencies
+      - name: Generate Android and iOS folders
+        script: flutter create --platforms=android,ios --org com.nexora .
+      - name: Install dependencies
         script: flutter pub get
-      - name: Build APK
+      - name: Build Android APK
         script: flutter build apk --release
-
     artifacts:
       - build/app/outputs/flutter-apk/app-release.apk
+
+  nexora-ios:
+    name: NEXORA iOS
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+    scripts:
+      - name: Generate Android and iOS folders
+        script: flutter create --platforms=android,ios --org com.nexora .
+      - name: Install dependencies
+        script: flutter pub get
+      - name: Build iOS
+        script: flutter build ios --release --no-codesign
+    artifacts:
+      - build/ios/iphoneos/*.app
